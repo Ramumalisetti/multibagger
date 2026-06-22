@@ -95,7 +95,7 @@
             <section class="results-section glass-panel fade-in" style="animation-delay: 0.4s;">
                 <div class="section-header">
                     <h3><i class="fa-solid fa-list-check"></i> Highest Conviction Candidates</h3>
-                    <div class="filters" style="display: flex; gap: 10px; align-items: center;">
+                    <div class="filters" style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
                         <select id="filter-score" onchange="renderTable()" style="padding: 5px 10px; background: rgba(0,0,0,0.3); border: 1px solid var(--panel-border); color: white; border-radius: 4px;">
                             <option value="all">All Scores</option>
                             <option value="80">Score > 80 (Premium)</option>
@@ -105,6 +105,16 @@
                             <option value="all">All Stages</option>
                             <option value="early">Early Stage Only</option>
                             <option value="early_mid">Early/Mid Stage Only</option>
+                        </select>
+                        <select id="filter-base" onchange="renderTable()" style="padding: 5px 10px; background: rgba(0,0,0,0.3); border: 1px solid var(--panel-border); color: white; border-radius: 4px;">
+                            <option value="all">All Base Qualities</option>
+                            <option value="STRONG">Strong Base Only</option>
+                            <option value="MODERATE">Strong & Moderate Bases</option>
+                        </select>
+                        <select id="filter-volume" onchange="renderTable()" style="padding: 5px 10px; background: rgba(0,0,0,0.3); border: 1px solid var(--panel-border); color: white; border-radius: 4px;">
+                            <option value="all">All Volumes</option>
+                            <option value="STRONG DRY-UP">Strong Dry-Up Only</option>
+                            <option value="MODERATE DRY-UP">Strong & Moderate Dry-Up</option>
                         </select>
                     </div>
                 </div>

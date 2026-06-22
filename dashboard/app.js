@@ -59,6 +59,8 @@ function renderTable() {
     // Get filter values
     const scoreFilter = document.getElementById('filter-score')?.value || 'all';
     const stageFilter = document.getElementById('filter-stage')?.value || 'all';
+    const baseFilter = document.getElementById('filter-base')?.value || 'all';
+    const volumeFilter = document.getElementById('filter-volume')?.value || 'all';
     
     // Filter out empty rows and apply UI filters
     let validData = data.filter(row => row.symbol && row.score);
@@ -73,6 +75,24 @@ function renderTable() {
             if (!row.stage) return false;
             if (stageFilter === 'early') return row.stage === 'EARLY';
             if (stageFilter === 'early_mid') return row.stage === 'EARLY' || row.stage === 'EARLY/MID';
+            return true;
+        });
+    }
+
+    if (baseFilter !== 'all') {
+        validData = validData.filter(row => {
+            if (!row.vcp_quality) return false;
+            if (baseFilter === 'STRONG') return row.vcp_quality === 'STRONG';
+            if (baseFilter === 'MODERATE') return row.vcp_quality === 'STRONG' || row.vcp_quality === 'MODERATE';
+            return true;
+        });
+    }
+
+    if (volumeFilter !== 'all') {
+        validData = validData.filter(row => {
+            if (!row.volume_signal) return false;
+            if (volumeFilter === 'STRONG DRY-UP') return row.volume_signal === 'STRONG DRY-UP';
+            if (volumeFilter === 'MODERATE DRY-UP') return row.volume_signal === 'STRONG DRY-UP' || row.volume_signal === 'MODERATE DRY-UP';
             return true;
         });
     }
