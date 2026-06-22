@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+kite_config.json
+*.log
+progress.json

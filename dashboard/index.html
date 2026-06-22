@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Techno-Funda Multibagger Radar</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-shape shape-3"></div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="brand">
+                <i class="fa-solid fa-bullseye-pointer logo-icon"></i>
+                <h2>Radar<span>Pro</span></h2>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">
+                    <i class="fa-solid fa-rocket"></i> Pre-Breakouts
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fa-solid fa-shield-halved"></i> Fundamental DB
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fa-solid fa-chart-line"></i> Portfolio
+                </a>
+                <a href="#" class="nav-item" id="settings-nav-btn" onclick="openSettings()">
+                    <i class="fa-solid fa-gear"></i> Settings
+                </a>
+            </nav>
+
+            <div class="status-card">
+                <div class="status-indicator live"></div>
+                <div class="status-info">
+                    <h4>Scanner Status</h4>
+                    <p>Live: NSE Equities</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 100%;"></div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar glass-panel">
+                <div class="page-title">
+                    <h1>Pre-Breakout Accumulation Scanner</h1>
+                    <p>Finding "The Next Wabag" - VCP & Volume Dry-Up Signatures</p>
+                </div>
+                <div class="actions">
+                    <button class="btn btn-secondary" onclick="loadData()"><i class="fa-solid fa-rotate-right"></i> Refresh Data</button>
+                    <button id="run-scanner-btn" class="btn btn-primary" onclick="startScanner()"><i class="fa-solid fa-play"></i> Run Scanner</button>
+                </div>
+            </header>
+
+            <!-- Dashboard Stats -->
+            <section class="stats-grid">
+                <div class="stat-card glass-panel fade-in" style="animation-delay: 0.1s;">
+                    <div class="stat-icon premium"><i class="fa-solid fa-trophy"></i></div>
+                    <div class="stat-data">
+                        <h3>Premium Setups</h3>
+                        <h2 id="premium-count">--</h2>
+                        <p class="trend up"><i class="fa-solid fa-arrow-up"></i> High Conviction</p>
+                    </div>
+                </div>
+                <div class="stat-card glass-panel fade-in" style="animation-delay: 0.2s;">
+                    <div class="stat-icon strong"><i class="fa-solid fa-bolt"></i></div>
+                    <div class="stat-data">
+                        <h3>Strong Setups</h3>
+                        <h2 id="strong-count">--</h2>
+                        <p class="trend up"><i class="fa-solid fa-arrow-up"></i> Score > 60</p>
+                    </div>
+                </div>
+                <div class="stat-card glass-panel fade-in" style="animation-delay: 0.3s;">
+                    <div class="stat-icon scanned"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                    <div class="stat-data">
+                        <h3>Total Scanned</h3>
+                        <h2 id="total-count">3,674</h2>
+                        <p class="trend neutral">NSE Equities</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Table -->
+            <section class="results-section glass-panel fade-in" style="animation-delay: 0.4s;">
+                <div class="section-header">
+                    <h3><i class="fa-solid fa-list-check"></i> Highest Conviction Candidates</h3>
+                    <div class="filters">
+                        <span class="badge badge-premium">Score > 70</span>
+                        <span class="badge badge-strong">Score > 50</span>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Symbol & Name</th>
+                                <th>Score <i class="fa-solid fa-sort-down"></i></th>
+                                <th>Stage</th>
+                                <th>Price</th>
+                                <th>From 52W High</th>
+                                <th>Base Quality</th>
+                                <th>Volume Signature</th>
+                                <th>Chart</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body">
+                            <!-- Data will be populated here via JS -->
+                            <tr class="loading-row">
+                                <td colspan="7">
+                                    <div class="loader">
+                                        <div class="spinner"></div>
+                                        <p>Loading scanner results...</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal" style="display: none;">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-gear"></i> Settings</h2>
+                <span class="close-btn" onclick="toggleSettings()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="enctoken-input">Zerodha Enctoken</label>
+                    <textarea id="enctoken-input" placeholder="Paste your new enctoken here..." rows="3"></textarea>
+                    <div class="help-text">You need to update this daily after logging into Kite web.</div>
+                </div>
+                <div class="form-group" style="margin-top: 15px;">
+                    <label for="universe-input">Stock Universe to Scan</label>
+                    <select id="universe-input" style="width: 100%; padding: 0.8rem; background: rgba(0,0,0,0.3); border: 1px solid var(--panel-border); color: white; border-radius: 8px; margin-top: 5px;">
+                        <option value="index">Index Only (Nifty 500 + Midcap 250 + Smallcap 250)</option>
+                        <option value="all">All NSE Equity Stocks (~4000 stocks)</option>
+                    </select>
+                    <div class="help-text">Index scan takes ~5 mins. All stocks scan takes ~25 mins.</div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="toggleSettings()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveToken()">Save Token</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Parse PapaParse for CSV parsing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

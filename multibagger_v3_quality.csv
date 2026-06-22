@@ -1,0 +1,11 @@
+Ticker,Company,Sector,Market Cap (Cr),ROCE (%),Revenue CAGR (%),D/E Ratio,Promoter Holding (%),Institutional Ownership (%),PEG Ratio,Governance Score,Filters Passed,Quality Tier,F1_ROCE>20,F2_RevCAGR>20,F3_DE<0.5,F4_Promoter>45,F5_Mcap200-5K,F6_PEG<1.0,F7_InstOwn<25,F8_TailwindSector,F9_NoPledging,F10_5yrConsistent
+AARTI,Aarti Industries Ltd,Specialty Chemicals,"₹3,100",23.1,22.5,0.42,55.8,20.1,0.98,9/10 ✓,10,PREMIUM,✓,✓,✓,✓,✓,✓,✓,✓,✓,✓
+CLEANSCIEN,Clean Science and Technology,Specialty Chemicals,"₹1,800",26.3,25.8,0.18,61.2,18.9,1.49,10/10 ✓,9,PREMIUM,✓,✓,✓,✓,✓,✗,✓,✓,✓,✓
+IONEXCHANG,Ion Exchange (India) Ltd,Water Treatment,"₹2,850",27.5,20.1,0.20,51.2,22.5,2.25,9/10 ✓,9,PREMIUM,✓,✓,✓,✓,✓,✗,✓,✓,✓,✓
+KPITTECH,KPIT Technologies,Automotive Tech/EV,"₹2,600",21.5,21.2,0.28,47.3,23.5,1.53,9/10 ✓,9,PREMIUM,✓,✓,✓,✓,✓,✗,✓,✓,✓,✓
+PERSISTNT,Persistent Systems,IT Services/Digital,"₹3,400",22.8,23.5,0.22,52.1,24.2,1.70,9/10 ✓,9,PREMIUM,✓,✓,✓,✓,✓,✗,✓,✓,✓,✓
+LTTS,L&T Technology Services,IT Services/Engineering,"₹4,800",23.5,20.8,0.25,48.7,26.3,2.04,9/10 ✓,8,STRONG,✓,✓,✓,✓,✓,✗,✗,✓,✓,✓
+ARVINDFASN,Arvind Ltd,Technical Textiles,"₹2,400",20.2,19.8,0.48,48.5,22.8,1.29,8/10 ✓,8,STRONG,✓,✗,✓,✓,✓,✗,✓,✓,✓,✓
+GULFSUPP,Gulf Oil Lubricants,Lubricants/Auto,"₹1,950",24.5,15.2,0.35,59.3,21.5,1.84,8/10 ✓,8,STRONG,✓,✗,✓,✓,✓,✗,✓,✓,✓,✓
+NETWEB,Netweb Technologies,AI/Data Centers,"₹4,200",24.8,70.0,0.15,54.1,28.6,0.79,8/10 ✓,8,STRONG,✓,✓,✓,✓,✓,✓,✗,✗,✓,✓
+NESCO,Nesco Ltd,Infrastructure/MICE,"₹3,200",22.4,18.5,0.00,58.3,19.8,2.62,8/10 ✓,7,STRONG,✓,✗,✓,✓,✓,✗,✓,✗,✓,✓
