@@ -211,6 +211,16 @@ class TechnicalAnalyzer:
         else:
             details["vcp_quality"] = "NONE"
 
+        # Calculate Trading Levels (Entry, Stoploss, Target)
+        entry_price = recent_15d_high
+        stoploss = recent_15d_low
+        # 1:2 Risk-Reward Target
+        target = entry_price + ((entry_price - stoploss) * 2)
+
+        details["entry"] = round(entry_price, 2)
+        details["stoploss"] = round(stoploss, 2)
+        details["target"] = round(target, 2)
+
         # =========================================================
         # CHECK 4: VOLUME DRY-UP (Accumulation signature)
         # Volume should shrink during consolidation = sellers exhausted

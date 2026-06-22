@@ -39,7 +39,8 @@ async function loadData() {
             header: true,
             dynamicTyping: true,
             complete: function(results) {
-                renderTable(results.data);
+                window.scannerData = results.data;
+                renderTable();
             }
         });
         
@@ -50,12 +51,31 @@ async function loadData() {
     }
 }
 
-function renderTable(data) {
+function renderTable() {
+    const data = window.scannerData || [];
     const tableBody = document.getElementById('table-body');
     tableBody.innerHTML = '';
     
-    // Filter out empty rows
-    const validData = data.filter(row => row.symbol && row.score);
+    // Get filter values
+    const scoreFilter = document.getElementById('filter-score')?.value || 'all';
+    const stageFilter = document.getElementById('filter-stage')?.value || 'all';
+    
+    // Filter out empty rows and apply UI filters
+    let validData = data.filter(row => row.symbol && row.score);
+    
+    if (scoreFilter !== 'all') {
+        const minScore = parseInt(scoreFilter);
+        validData = validData.filter(row => row.score >= minScore);
+    }
+    
+    if (stageFilter !== 'all') {
+        validData = validData.filter(row => {
+            if (!row.stage) return false;
+            if (stageFilter === 'early') return row.stage === 'EARLY';
+            if (stageFilter === 'early_mid') return row.stage === 'EARLY' || row.stage === 'EARLY/MID';
+            return true;
+        });
+    }
     
     if (validData.length === 0) {
         tableBody.innerHTML = `
@@ -137,6 +157,15 @@ function renderTable(data) {
             </td>
             <td class="${volClass}">
                 <i class="fa-solid fa-chart-simple"></i> ${row.volume_signal || 'N/A'}
+            </td>
+            <td style="font-weight: bold;">
+                ₹${row.entry || 'N/A'}
+            </td>
+            <td style="color: var(--success); font-weight: bold;">
+                ₹${row.target || 'N/A'}
+            </td>
+            <td style="color: var(--danger);">
+                ₹${row.stoploss || 'N/A'}
             </td>
             <td>
                 <a href="https://kite.zerodha.com/chart/ext/ciq/NSE/${row.symbol}/EQ" target="_blank" class="action-btn" title="View Chart on Kite">

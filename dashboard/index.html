@@ -95,9 +95,17 @@
             <section class="results-section glass-panel fade-in" style="animation-delay: 0.4s;">
                 <div class="section-header">
                     <h3><i class="fa-solid fa-list-check"></i> Highest Conviction Candidates</h3>
-                    <div class="filters">
-                        <span class="badge badge-premium">Score > 70</span>
-                        <span class="badge badge-strong">Score > 50</span>
+                    <div class="filters" style="display: flex; gap: 10px; align-items: center;">
+                        <select id="filter-score" onchange="renderTable()" style="padding: 5px 10px; background: rgba(0,0,0,0.3); border: 1px solid var(--panel-border); color: white; border-radius: 4px;">
+                            <option value="all">All Scores</option>
+                            <option value="80">Score > 80 (Premium)</option>
+                            <option value="70">Score > 70 (Strong)</option>
+                        </select>
+                        <select id="filter-stage" onchange="renderTable()" style="padding: 5px 10px; background: rgba(0,0,0,0.3); border: 1px solid var(--panel-border); color: white; border-radius: 4px;">
+                            <option value="all">All Stages</option>
+                            <option value="early">Early Stage Only</option>
+                            <option value="early_mid">Early/Mid Stage Only</option>
+                        </select>
                     </div>
                 </div>
                 
@@ -112,6 +120,9 @@
                                 <th>From 52W High</th>
                                 <th>Base Quality</th>
                                 <th>Volume Signature</th>
+                                <th>Entry</th>
+                                <th>Target</th>
+                                <th>Stoploss</th>
                                 <th>Chart</th>
                             </tr>
                         </thead>
